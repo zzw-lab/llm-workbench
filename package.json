@@ -1,0 +1,57 @@
+{
+  "name": "llm-workbench",
+  "version": "0.1.11",
+  "displayName": "LLM工作台",
+  "description": "统一接入各平台大模型、统计 token 用量，通过带生效时间的 API Key 对外开放 MCP 与 HTTP 调用，并在概览提供调用提示词与可编辑的 SKILLS 教程；数据保存在本机 SQLite 数据库中，旧版 state.json 自动迁移。",
+  "type": "module",
+  "main": "./dsh/index.js",
+  "scripts": {
+    "dev:sync": "node scripts/dev-sync.mjs",
+    "dev:watch": "node scripts/dev-sync.mjs --watch",
+    "test": "node scripts/selftest.mjs",
+    "test:ui": "node scripts/ui-test.mjs",
+    "test:smoke": "node scripts/ui-smoke.mjs"
+  },
+  "exports": {
+    ".": "./dsh/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "dsh",
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zzw-lab/llm-workbench.git"
+  },
+  "homepage": "https://github.com/zzw-lab/llm-workbench#readme",
+  "bugs": {
+    "url": "https://github.com/zzw-lab/llm-workbench/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-workbench",
+    "workbench",
+    "llm",
+    "mcp",
+    "token-usage",
+    "api-key"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-desktop-workbenches"
+      ]
+    }
+  }
+}

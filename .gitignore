@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.pack/
+test-env/
+*.tgz
+err.txt
+o1.txt
+o2.txt
+out.txt
+scripts/patch-index-1.cjs

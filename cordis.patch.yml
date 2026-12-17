@@ -1,0 +1,7 @@
+# LLM工作台：把服务端入口插入 Harness 插件树。
+# root 指向 DSH 数据目录下的 llm-workbench，用于保存模型接入、API Key 与调用记录。
+- insert:
+    - id: llm-workbench
+      name: llm-workbench
+      config:
+        root: !!js dshHomePath('llm-workbench')
