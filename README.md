@@ -2,6 +2,23 @@
 
 在 DSH Desktop 里统一接入各平台大模型（文字、视觉、语音、向量），统计 token 用量，并通过带生效时间的 API Key 对外开放 MCP 与 HTTP 调用。数据统一保存在本机数据目录（`dshHomePath('llm-workbench')`）下的 SQLite 数据库 `llm-workbench.sqlite` 里，不依赖基座工作台或外部数据库；升级后首次启动会自动把旧的 `state.json` 迁移进数据库。
 
+仓库地址：<https://github.com/zzw-lab/llm-workbench>（MIT 协议）。
+
+## 安装
+
+- 在 DSH Desktop 左侧打开「工作台」→「市场」，搜索「LLM 工作台」并点击安装，按提示重启 Harness 后生效。
+- 也可以通过 DSH 插件管理器安装 npm 包 `llm-workbench`（包已发布到官方 npm 源 `https://registry.npmjs.org/`）。
+
+## 界面截图
+
+![LLM工作台概览](https://raw.githubusercontent.com/zzw-lab/llm-workbench/main/docs/screenshots/01-overview.png)
+
+![调用记录](https://raw.githubusercontent.com/zzw-lab/llm-workbench/main/docs/screenshots/02-calls.png)
+
+![试跑](https://raw.githubusercontent.com/zzw-lab/llm-workbench/main/docs/screenshots/03-try.png)
+
+![SKILLS 教程](https://raw.githubusercontent.com/zzw-lab/llm-workbench/main/docs/screenshots/04-skills.png)
+
 ## 能做什么
 
 - **四类模型接入**：文字对话、视觉理解、语音转写、向量化；每类内置 DeepSeek、通义千问、智谱 GLM、Kimi、OpenAI 等模板，也可填写任意兼容地址。平台密钥保存在本机 SQLite 数据库里，界面只显示末四位。
@@ -136,4 +153,4 @@ node scripts/dev-sync.mjs --dry-run   # 只看会改哪些文件
 
 ## 版本
 
-0.1.10
+0.1.11
